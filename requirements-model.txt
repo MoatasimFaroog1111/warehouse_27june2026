@@ -1,0 +1,18 @@
+# Python packages GroundingDINO needs at runtime (install torch/torchvision first).
+# GroundingDINO itself is not pip-installed: app/grounding_service.py adds the
+# local GroundingDINO/ clone to sys.path, so its C++ ops are never compiled
+# (CPU fallback is used).
+#
+# transformers is pinned below 5: transformers 5.x removed
+# BertModel.get_extended_attention_mask / get_head_mask / invert_attention_mask,
+# which GroundingDINO/groundingdino/models/GroundingDINO/bertwarper.py calls,
+# and model loading fails with
+#   AttributeError: 'BertModel' object has no attribute 'get_extended_attention_mask'
+transformers==4.57.6
+addict
+yapf
+timm
+numpy
+opencv-python
+supervision>=0.22.0
+pycocotools
